@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirBridge – שידור מהמחשב לרמקולים ולטלוויזיה</title>
+<meta name="description" content="AirBridge משדר את הצליל והמסך של מחשב ווינדוס לרמקולים ולטלוויזיות של AirPlay.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root {
+    --bg: #0A0C1C;
+    --glass: rgba(255,255,255,.07);
+    --stroke: rgba(255,255,255,.14);
+    --text: #F4F5FF;
+    --text2: rgba(244,245,255,.72);
+    --text3: rgba(244,245,255,.5);
+    --a1: #6D5DFC;
+    --a2: #22D3EE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Assistant", "Rubik", system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  /* animated colour blobs behind the glass */
+  .blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; filter: blur(80px); opacity: .55; }
+  .blob { position: absolute; border-radius: 50%; animation: drift 18s ease-in-out infinite alternate; }
+  .b1 { width: 520px; height: 520px; background: var(--a1); top: -140px; right: -120px; }
+  .b2 { width: 460px; height: 460px; background: var(--a2); bottom: -160px; left: -100px; animation-delay: -6s; }
+  .b3 { width: 340px; height: 340px; background: #C026D3; top: 40%; left: 45%; animation-delay: -12s; opacity: .6; }
+  @keyframes drift {
+    0%   { transform: translate(0,0) scale(1); }
+    50%  { transform: translate(60px,-40px) scale(1.12); }
+    100% { transform: translate(-50px,50px) scale(.92); }
+  }
+
+  main { max-width: 880px; margin: 0 auto; padding: 56px 22px 40px; }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--stroke);
+    border-radius: 26px;
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .rise { opacity: 0; transform: translateY(18px); animation: rise .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  .d1 { animation-delay: .08s } .d2 { animation-delay: .18s } .d3 { animation-delay: .28s } .d4 { animation-delay: .38s }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .hero { text-align: center; padding: 48px 28px 40px; }
+  .logo { width: 104px; height: 104px; border-radius: 26px; box-shadow: 0 12px 40px rgba(109,93,252,.55); animation: float 5s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  h1 { font-size: clamp(38px, 7vw, 58px); font-weight: 800; letter-spacing: -.5px; margin-top: 18px;
+       background: linear-gradient(90deg, var(--a1), var(--a2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { font-size: clamp(17px, 2.6vw, 21px); color: var(--text2); margin-top: 6px; }
+
+  .download {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-top: 30px; padding: 17px 38px;
+    font-size: 20px; font-weight: 700; color: #fff; text-decoration: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--a1), var(--a2));
+    box-shadow: 0 10px 34px rgba(109,93,252,.55);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .download:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 44px rgba(34,211,238,.5); }
+  .download:active { transform: scale(.97); }
+  .download svg { width: 22px; height: 22px; }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--text3); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 22px; }
+  .feature { padding: 22px; transition: transform .2s ease, border-color .2s ease; }
+  .feature:hover { transform: translateY(-4px); border-color: rgba(34,211,238,.45); }
+  .icon { font-size: 28px; }
+  .feature h3 { font-size: 18px; margin-top: 8px; }
+  .feature p { color: var(--text2); font-size: 15px; margin-top: 4px; }
+
+  .steps { padding: 28px; margin-top: 22px; }
+  .steps h2 { font-size: 22px; margin-bottom: 14px; }
+  .steps ol { list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 46px 14px 0; color: var(--text2); }
+  .steps li::before {
+    content: counter(s); position: absolute; right: 0; top: 0;
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2));
+  }
+  .steps b { color: var(--text); }
+  .note { margin-top: 6px; padding: 14px 18px; border-radius: 16px; background: rgba(34,211,238,.08);
+          border: 1px solid rgba(34,211,238,.25); color: var(--text2); font-size: 15px; }
+
+  footer { text-align: center; color: var(--text3); font-size: 13px; margin-top: 34px; }
+</style>
+</head>
+<body>
+  <div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+  <main>
+    <section class="glass hero rise">
+      <img class="logo" src="logo.png" alt="AirBridge">
+      <h1>AirBridge</h1>
+      <p class="tag">הצליל והמסך של המחשב – ישר לרמקולים ולטלוויזיה שלך</p>
+      <a class="download" id="dl" href="https://github.com/orelb0302-wq/AirBridge/releases/latest/download/AirBridge-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 10 6 6 6-6"/><path d="M4 20h16"/></svg>
+        הורדה למחשב
+      </a>
+      <p class="meta" id="meta">חינם · ווינדוס 10 / 11</p>
+    </section>
+
+    <div class="grid">
+      <div class="glass feature rise d1"><div class="icon">🔊</div><h3>כל צליל מהמחשב</h3><p>מוזיקה, סרטים ומשחקים מתנגנים ברמקולים של AirPlay – בלחיצה אחת.</p></div>
+      <div class="glass feature rise d2"><div class="icon">🎶</div><h3>כמה רמקולים יחד</h3><p>כל הרמקולים מנגנים באותו רגע, עם ווליום ואקולייזר.</p></div>
+      <div class="glass feature rise d3"><div class="icon">📺</div><h3>שידור מסך</h3><p>המסך של המחשב על הטלוויזיה, יחד עם הצליל.</p></div>
+      <div class="glass feature rise d4"><div class="icon">✨</div><h3>מתעדכן לבד</h3><p>מתחבר אוטומטית, נזכר בהגדרות ומקבל עדכונים בעצמו.</p></div>
+    </div>
+
+    <section class="glass steps rise d4">
+      <h2>איך מתקינים</h2>
+      <ol>
+        <li>לוחצים על <b>הורדה למחשב</b> ופותחים את הקובץ שירד.</li>
+        <li>אם מופיע חלון כחול של ווינדוס – לוחצים <b>מידע נוסף</b> ואז <b>הפעל בכל זאת</b>.</li>
+        <li>מאשרים <b>כן</b>, ממשיכים בהתקנה – והתוכנה נפתחת ומוצאת לבד את המכשירים בבית.</li>
+      </ol>
+      <p class="note">המחשב והרמקולים צריכים להיות מחוברים לאותה רשת. מכשירים שדורשים צימוד יציגו קוד על המסך בפעם הראשונה.</p>
+    </section>
+
+    <footer>AirBridge</footer>
+  </main>
+
+<script>
+  // show the current version next to the button (the link itself always points at the newest one)
+  fetch('https://api.github.com/repos/orelb0302-wq/AirBridge/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel) return;
+      var asset = (rel.assets || []).find(function (a) { return a.name === 'AirBridge-Setup.exe'; });
+      var parts = ['גרסה ' + rel.tag_name.replace(/^v/, '')];
+      if (asset) parts.push(Math.round(asset.size / 1048576) + ' מגה');
+      parts.push('חינם', 'ווינדוס 10 / 11');
+      document.getElementById('meta').textContent = parts.join(' · ');
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
