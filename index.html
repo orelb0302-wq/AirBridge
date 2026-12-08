@@ -115,6 +115,7 @@
     font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--a1), var(--a2));
   }
   .steps b { color: var(--text); }
+  .lead { color: var(--text2); margin: -4px 0 14px; }
   .note { margin-top: 6px; padding: 14px 18px; border-radius: 16px; background: rgba(34,211,238,.08);
           border: 1px solid rgba(34,211,238,.25); color: var(--text2); font-size: 15px; }
 
@@ -172,6 +173,17 @@
       <p class="note" data-t="note"></p>
     </section>
 
+    <section class="glass steps rise d4">
+      <h2 data-t="notifTitle"></h2>
+      <p class="lead" data-t="notifIntro"></p>
+      <ol>
+        <li data-t="n1"></li>
+        <li data-t="n2"></li>
+        <li data-t="n3"></li>
+      </ol>
+      <p class="note" data-t="notifNote"></p>
+    </section>
+
     <footer data-t="footer"></footer>
   </main>
 
@@ -194,6 +206,12 @@
       s2: 'אם מופיע חלון כחול של ווינדוס – לוחצים <b>מידע נוסף</b> ואז <b>הפעל בכל זאת</b>.',
       s3: 'מאשרים <b>כן</b>, ממשיכים בהתקנה – והתוכנה נפתחת ומוצאת לבד את המכשירים בבית.',
       note: 'המחשב והרמקולים צריכים להיות מחוברים לאותה רשת. מכשירים שדורשים צימוד יציגו קוד על המסך בפעם הראשונה.',
+      notifTitle: 'התראות בזמן שמשדרים',
+      notifIntro: 'שלא תקפוץ התראה חזקה מהרמקול הגדול – ושלא תפספס אף אחת. הכול נמצא בהגדרות של AirBridge:',
+      n1: '<b>להשמיע גם במחשב</b> – כבוי: הצליל יוצא רק ברמקולי ה-AirPlay והמחשב שקט. דלוק: הצליל יוצא גם במחשב, למשל ברמקול בלוטות\' שמחובר אליו.',
+      n2: '<b>צלילי התראות ומערכת</b> – <b>רגיל</b>, <b>מונמך</b> או <b>מושתק</b>. במצב מונמך בוחרים עוצמה נפרדת להתראות, והן יורדות אוטומטית עוד יותר כשהמוזיקה חזקה.',
+      n3: '<b>וואטסאפ, דיסקורד ודומות – לרמקול אחר</b> – ההתראות שלהן יוצאות ברמקולים של המחשב (או של המסך) ולא ב-AirPlay. אחרי ההפעלה סוגרים ופותחים את וואטסאפ / דיסקורד פעם אחת.',
+      notifNote: 'האפשרות האחרונה עובדת רק במחשב עם יותר מיציאת שמע אחת, ולא חלה על ההתראות של ווינדוס עצמה – עליהן חלה ההגדרה "מונמך" או "מושתק".',
       footer: 'AirPlay הוא סימן מסחרי של Apple Inc. ‏AirBridge אינו קשור ל-Apple.'
     },
     en: {
@@ -213,6 +231,12 @@
       s2: 'If a blue Windows window appears, click <b>More info</b> and then <b>Run anyway</b>.',
       s3: 'Click <b>Yes</b> and finish the setup – AirBridge opens and finds the devices in your home by itself.',
       note: 'Your PC and your speakers need to be on the same network. Devices that require pairing show a code on screen the first time.',
+      notifTitle: 'Notifications while streaming',
+      notifIntro: "No sudden loud notification from the big speaker – and you won't miss any. It's all in AirBridge's settings:",
+      n1: '<b>Also play on this PC</b> – off: sound plays only on AirPlay and the PC stays silent. On: it also plays on the PC, e.g. a Bluetooth speaker connected to it.',
+      n2: '<b>Notification & system sounds</b> – <b>Normal</b>, <b>Lowered</b> or <b>Muted</b>. Lowered has its own volume, and goes down further automatically when the music is loud.',
+      n3: '<b>WhatsApp, Discord & co. – to another speaker</b> – their notifications play on the PC\'s (or the monitor\'s) speakers instead of AirPlay. After turning it on, close and reopen WhatsApp / Discord once.',
+      notifNote: "The last option needs a PC with more than one audio output, and doesn't apply to Windows' own notifications – Lowered or Muted applies to those.",
       footer: 'AirPlay is a trademark of Apple Inc. AirBridge is not affiliated with Apple.'
     }
   };
